@@ -143,6 +143,10 @@ small A1 host, so both workflows run on `ubuntu-latest`. Locally you may run
 typecheck, the compiler, and Studio preview — nothing that renders the full
 timeline.
 
+Reference timings for the 50 s demo (1560 frames, GitHub `ubuntu-latest`, 4 cores):
+silent H.264 render ≈ 1m50s, audio mix ≈ 2s, WebM + mux + poster ≈ 45s; the PR
+stills job (typecheck + one still per scene/montage image) ≈ 1m15s.
+
 ## License
 
 Our code and the demo stills/music are MIT (see [LICENSE](LICENSE)).
