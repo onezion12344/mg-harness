@@ -10,11 +10,11 @@
   </defs>
   <rect width="1920" height="1080" fill="#13110d"/>
   <rect width="1920" height="1080" fill="url(#grid)"/>
-  <polyline points="260,318 390,408 520,368 650,508 780,458 910,596 1040,548 1170,666 1300,636 1430,716 1560,690 1680,742"
+  <polyline points="260,158 390,248 520,208 650,348 780,298 910,436 1040,388 1170,506 1300,476 1430,556 1560,530 1680,582"
     fill="none" stroke="#c9a227" stroke-width="4" stroke-linejoin="round" opacity="0.9"/>
-  <polyline points="260,378 400,466 540,436 680,556 820,516 960,636 1100,600 1240,700 1380,676 1520,742 1660,722"
+  <polyline points="260,218 400,306 540,276 680,396 820,356 960,476 1100,440 1240,540 1380,516 1520,582 1660,562"
     fill="none" stroke="#8a7426" stroke-width="2" stroke-linejoin="round" opacity="0.45"/>
-  <text x="170" y="948" font-family="DejaVu Serif, Georgia, serif" font-size="300" letter-spacing="12" fill="#e8dcc3" opacity="0.94">1986</text>
+  <text x="1756" y="948" text-anchor="end" font-family="DejaVu Serif, Georgia, serif" font-size="300" letter-spacing="12" fill="#e8dcc3" opacity="0.94">1986</text>
   <text x="176" y="236" font-family="DejaVu Sans, Helvetica, sans-serif" font-size="25" letter-spacing="13" fill="#c9a227">BACKPROPAGATION · THE SECOND WINTER ENDS</text>
   <rect width="1920" height="1080" fill="url(#v)"/>
 </svg>
