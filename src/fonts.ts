@@ -151,8 +151,18 @@ function loadFamily(family: string, text: string): string {
 
 /** Loads the theme's serif + sans families for exactly the text in this video. */
 export function loadThemeFonts(theme: Theme, text: string): FontStacks {
+  // A theme may point serif and sans at the same family (e.g. a sans-only
+  // editorial look); load each family once and reuse it.
+  const loaded = new Map<string, string>();
+  const family = (name: string): string => {
+    const cached = loaded.get(name);
+    if (cached !== undefined) return cached;
+    const result = loadFamily(name, text);
+    loaded.set(name, result);
+    return result;
+  };
   return {
-    serif: loadFamily(theme.fonts.serif, text),
-    sans: loadFamily(theme.fonts.sans, text),
+    serif: family(theme.fonts.serif),
+    sans: family(theme.fonts.sans),
   };
 }

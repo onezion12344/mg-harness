@@ -42,6 +42,12 @@ export interface TitleScene extends SceneBase {
   title: string;
   subtitle?: string;
   align: 'center' | 'left';
+  /**
+   * Title reveal motion. `char` (default) is the original per-character
+   * reveal; `mask` is the OpenMotion-derived clip-path mask wipe with a soft
+   * glow sweep (see src/components/MaskWipe.tsx).
+   */
+  reveal?: 'char' | 'mask';
 }
 
 export type KenBurnsMotion = 'in' | 'out' | 'left' | 'right';

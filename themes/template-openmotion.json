@@ -1,0 +1,30 @@
+{
+  "name": "template-openmotion",
+  "colors": {
+    "bg": "#0b0d12",
+    "ink": "#f4f6fb",
+    "paper": "#eef2f8",
+    "muted": "#8d97a8",
+    "accent": "#4a9eff",
+    "accentSoft": "#1e3a5f",
+    "line": "#232b38"
+  },
+  "fonts": {
+    "serif": "Noto Sans SC",
+    "sans": "Noto Sans SC"
+  },
+  "type": {
+    "kicker": 20,
+    "title": 124,
+    "subtitle": 38,
+    "quote": 62,
+    "attribution": 26,
+    "body": 32,
+    "caption": 28,
+    "stat": 224,
+    "small": 18
+  },
+  "safe": { "x": 96, "y": 74 },
+  "grain": { "opacity": 0.05, "fps": 12 },
+  "vignette": 0.42
+}

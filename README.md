@@ -21,6 +21,11 @@ VIDEO-SCRIPT.md ──compile──▶ build/props.json ─────Remotion�
   come from the theme JSON; scenes hardcode no content.
 - **Six scene templates (v0)** — `title`, `archive-montage`, `quote-card`,
   `timeline`, `data-callout`, `end-card`. See [docs/SCENES.md](docs/SCENES.md).
+- **OpenMotion-derived theme + motion** — `themes/template-openmotion.json` is a
+  second editorial look (cool near-black, sans-only display type, one electric
+  accent), and `reveal=mask` on a `title` scene adds a clip-path mask wipe with
+  a soft glow sweep, adapted from [OpenMotion](https://github.com/Yuan-ManX/open-motion)'s
+  *Text Reveal* template (MIT). See [Attribution](#attribution).
 - **Script compiler** — accept a `VIDEO-SCRIPT.md` table (timecode, type, text,
   assets, params) or an authoring `.json`; emits Remotion props and an audio
   manifest.
@@ -130,10 +135,54 @@ scripts/
   mix-audio.mjs          music/VO mix, ducking, loudness normalization
   post.mjs               mux, WebM, poster
 demos/ai-history/        demo script table, captions, JSON authoring example
-themes/documentary.json  demo theme
+demos/ai-history-openmotion/  same cut in the OpenMotion-derived theme (reveal=mask)
+themes/                  documentary + template-openmotion themes (see themes/README.md)
 public/                  assets served by Remotion (staticFile)
 docs/                    scene reference, provenance + licenses
 ```
+
+## Themes and the OpenMotion-derived look
+
+`themes/documentary.json` is the warm serif look the `ai-history` demo was
+built for. `themes/template-openmotion.json` is a second, deliberately
+different look for typographic essay/documentary teasers: cool near-black
+canvas (`#0b0d12`), `#f4f6fb` ink, a single electric-blue accent (`#4a9eff`),
+sans-only display type (Noto Sans SC) and quieter grain.
+
+The theme ships with a matching title motion: `reveal=mask` switches the
+`title` scene from the per-character reveal to a cinematic left-to-right
+`clip-path` mask wipe with a 200 ms-delayed soft-glow sweep — the keyframe
+character of OpenMotion's **Text Reveal** template, reimplemented as
+frame-driven Remotion interpolation in `src/components/MaskWipe.tsx`. Nothing
+from upstream is copied; the palette is derived from the template's own colours
+and everything else (type, scale, grain, vignette) is ours.
+
+`demos/ai-history-openmotion/` is the 46 s teaser variant of the AI-history
+cut rendered in this theme, for a direct before/after against `ai-history`:
+
+```bash
+# CI only — renders on ubuntu-latest
+gh workflow run render.yml -f demo=ai-history-openmotion
+```
+
+PRs render stills for **both** demos, so the review gate shows the old and the
+new look side by side.
+
+## Attribution
+
+- **OpenMotion** — <https://github.com/Yuan-ManX/open-motion>, MIT, © 2026
+  Yuan-Man. Adapted: the keyframe specification and motion character of the
+  *Text Reveal* template (`tpl-text-reveal`), file
+  `open-motion/src/motion/templates/textReveal.ts` at commit `a3ef0d3` — a
+  1400 ms `clip-path: inset(0 100% 0 0 → 0 0 0 0)` wipe on an `ease-in-out`
+  curve, plus a 200 ms-delayed duplicate-text glow that fades 0 → 0.3 → 0,
+  clears its 8 px blur and sweeps −20 px → +20 px. Reimplemented in
+  `src/components/MaskWipe.tsx`; theme values in
+  `themes/template-openmotion.json`. No upstream source files, fonts or assets
+  are included.
+- **Open Design (OpenDesign Motion)** — <https://github.com/nexu-io/open-design>,
+  Apache-2.0. Consulted for structure and art-direction reference only; nothing
+  is copied.
 
 ## Why CI-only rendering
 
