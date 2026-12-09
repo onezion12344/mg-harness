@@ -233,6 +233,7 @@ function buildScene(
         title,
         subtitle,
         align: row.params.align === 'left' ? 'left' : 'center',
+        ...(row.params.reveal === 'mask' ? {reveal: 'mask' as const} : {}),
       };
       return scene;
     }

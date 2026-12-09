@@ -82,6 +82,7 @@ subtitle).
 | Param | Default | Meaning |
 | --- | --- | --- |
 | `align` | `center` | `center` or `left` |
+| `reveal` | `char` | `char` = per-character reveal; `mask` = OpenMotion-derived clip-path mask wipe with a soft glow sweep (see `docs/SCENES.md`) |
 | `vo`, `voOffset` | — | VO file (repo-relative) and offset in seconds (default `0.35`) |
 
 ### `archive-montage`

@@ -42,18 +42,26 @@ jobs:
       - name: Compile the demo script
         run: npm run compile -- demos/ai-history/VIDEO-SCRIPT.md
 
+      - name: Compile the OpenMotion theme demo (theme + reveal=mask)
+        run: npm run compile -- demos/ai-history-openmotion/VIDEO-SCRIPT.md build/openmotion
+
       - name: Compile the JSON authoring example (validates that path too)
         run: npm run compile -- demos/ai-history/video.example.json build/json-check
 
       - name: Ensure Chrome headless shell
         run: npx remotion browser ensure
 
-      - name: Render one still per scene
+      - name: Render one still per scene (documentary)
         run: npm run stills -- build/props.json build/stills
+
+      - name: Render one still per scene (template-openmotion)
+        run: npm run stills -- build/openmotion/props.json build/stills-openmotion
 
       - name: Upload review stills + contact sheet
         uses: actions/upload-artifact@v4
         with:
           name: stills
-          path: build/stills
+          path: |
+            build/stills
+            build/stills-openmotion
           if-no-files-found: error
