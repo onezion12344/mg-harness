@@ -87,8 +87,8 @@ export const ArchiveMontageScene: React.FC<{
                 objectFit: 'cover',
                 ...motionTransform(motion, progress),
                 filter: scene.sepia
-                  ? 'sepia(0.45) saturate(0.92) contrast(1.03) brightness(1.08)'
-                  : 'saturate(0.92) contrast(1.03) brightness(1.02)',
+                  ? 'sepia(0.4) saturate(0.9) contrast(1.02) brightness(1.0)'
+                  : 'saturate(0.92) contrast(1.02) brightness(1.0)',
               }}
             />
             {image.caption ? (

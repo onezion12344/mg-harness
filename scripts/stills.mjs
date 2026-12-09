@@ -40,8 +40,9 @@ const composition = await selectComposition({
 fs.mkdirSync(outDir, {recursive: true});
 
 // Pick a representative moment per scene type: the midpoint is a bad choice
-// for montages (it can land exactly on a crossfade) and for counters
-// (the number would not have reached its target yet).
+// for counters (the number has not reached its target yet), so counters and
+// the timeline are sampled late. Montages get one still per image so every
+// plate is reviewed.
 const STILL_FRACTIONS = {
   title: 0.5,
   'quote-card': 0.6,
@@ -50,33 +51,46 @@ const STILL_FRACTIONS = {
   'end-card': 0.6,
 };
 
-function stillFrameFor(scene) {
+function stillsForScene(scene) {
   if (
     scene.type === 'archive-montage' &&
     Array.isArray(scene.images) &&
     scene.images.length > 0
   ) {
     const per = scene.durationInFrames / scene.images.length;
-    // Middle of the second image (or of the only image).
-    return scene.images.length === 1 ? per * 0.5 : per * 1.5;
+    return scene.images.map((_, imageIndex) => ({
+      offsetInFrames: per * imageIndex + per * 0.5,
+      suffix: `-${imageIndex + 1}`,
+    }));
   }
-  return scene.durationInFrames * (STILL_FRACTIONS[scene.type] ?? 0.5);
+  return [
+    {
+      offsetInFrames:
+        scene.durationInFrames * (STILL_FRACTIONS[scene.type] ?? 0.5),
+      suffix: '',
+    },
+  ];
 }
 
 let cursor = 0;
-const items = props.scenes.map((scene, index) => {
+const items = [];
+props.scenes.forEach((scene, index) => {
   const startFrame = cursor - index * TRANSITION_FRAMES;
   cursor += scene.durationInFrames;
-  const mid = startFrame + Math.round(stillFrameFor(scene));
-  const frame = Math.max(
-    0,
-    Math.min(composition.durationInFrames - 1, Math.round(mid)),
-  );
-  return {scene, index, frame};
+  for (const still of stillsForScene(scene)) {
+    const frame = Math.max(
+      0,
+      Math.min(
+        composition.durationInFrames - 1,
+        Math.round(startFrame + still.offsetInFrames),
+      ),
+    );
+    items.push({scene, index, frame, suffix: still.suffix});
+  }
 });
 
-for (const {scene, index, frame} of items) {
-  const name = `${String(index + 1).padStart(2, '0')}-${scene.type}.png`;
+for (const {scene, index, frame, suffix} of items) {
+  const name = `${String(index + 1).padStart(2, '0')}-${scene.type}${suffix}.png`;
   const output = path.join(outDir, name);
   await renderStill({
     composition,

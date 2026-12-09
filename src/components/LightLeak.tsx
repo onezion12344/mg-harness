@@ -14,8 +14,10 @@ export const LightLeak: React.FC = () => {
   const frame = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
   const t = durationInFrames > 1 ? frame / (durationInFrames - 1) : 0;
-  const left = interpolate(t, [0, 0.35, 0.7, 1], [0.14, 0.44, 0.24, 0.1]);
-  const right = interpolate(t, [0, 0.5, 1], [0.3, 0.12, 0.26]);
+  // Screen blend is additive on dark footage but barely lifts light paper —
+  // keep these low so archive plates never blow out.
+  const left = interpolate(t, [0, 0.35, 0.7, 1], [0.08, 0.22, 0.12, 0.06]);
+  const right = interpolate(t, [0, 0.5, 1], [0.14, 0.06, 0.11]);
   const drift = interpolate(t, [0, 1], [-6, 6]);
 
   return (
