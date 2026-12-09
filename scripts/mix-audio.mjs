@@ -42,23 +42,32 @@ const vo = (manifest.vo ?? []).filter((clip) => {
 });
 
 function generateAmbient(outFile) {
-  const chord = [110, 164.81, 220, 329.63];
-  const gains = ['0.30', '0.20', '0.16', '0.08'];
+  // A minor spread (A2–C5). Brighter partials matter: an all-bass pad measures
+  // extremely low in LUFS and forces loudnorm into heavy limiting later.
+  const chord = [
+    {frequency: 110, gain: 0.3},
+    {frequency: 220, gain: 0.55},
+    {frequency: 261.63, gain: 0.4},
+    {frequency: 329.63, gain: 0.35},
+    {frequency: 440, gain: 0.22},
+    {frequency: 523.25, gain: 0.14},
+  ];
   const args = ['-y', '-hide_banner', '-loglevel', 'error'];
-  for (const frequency of chord) {
+  for (const note of chord) {
     args.push(
       '-f',
       'lavfi',
       '-i',
-      `sine=frequency=${frequency}:duration=${duration}:sample_rate=48000`,
+      `sine=frequency=${note.frequency}:duration=${duration}:sample_rate=48000`,
     );
   }
   const parts = chord.map(
-    (_, index) => `[${index}:a]volume=${gains[index]}[a${index}]`,
+    (note, index) => `[${index}:a]volume=${note.gain}[a${index}]`,
   );
   parts.push(
-    '[a0][a1][a2][a3]amix=inputs=4:normalize=0,' +
-      'lowpass=f=1400,tremolo=f=0.07:d=0.35,' +
+    `${chord.map((_, index) => `[a${index}]`).join('')}` +
+      `amix=inputs=${chord.length}:normalize=0,` +
+      'volume=0.7,lowpass=f=2400,tremolo=f=0.1:d=0.25,' +
       'aecho=0.8:0.7:120|260:0.25|0.12,' +
       `afade=t=in:d=3,afade=t=out:st=${Math.max(0, duration - 5)}:d=5[out]`,
   );
@@ -71,6 +80,9 @@ function generateAmbient(outFile) {
     '48000',
     '-ac',
     '2',
+    // Float so a later loudnorm pass can lift the bed without 16-bit noise.
+    '-c:a',
+    'pcm_f32le',
     outFile,
   );
   execFileSync('ffmpeg', args, {stdio: 'inherit'});
