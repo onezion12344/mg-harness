@@ -35,8 +35,12 @@ export const TimelineScene: React.FC<{
     ...clamp,
     easing: Easing.inOut(Easing.cubic),
   });
-  const position = (index: number): number =>
+  // Keep the rail and every label inside the safe area: markers span 7%–93%.
+  const inset = 7;
+  const span = 100 - inset * 2;
+  const fraction = (index: number): number =>
     count === 1 ? 0.5 : index / (count - 1);
+  const position = (index: number): number => inset + fraction(index) * span;
   const showDetails = count <= 5;
   const labelWidth = Math.min(300, Math.max(170, Math.floor(1660 / count) - 16));
 
@@ -64,8 +68,8 @@ export const TimelineScene: React.FC<{
             style={{
               position: 'absolute',
               top: '50%',
-              left: 0,
-              right: 0,
+              left: `${inset}%`,
+              right: `${inset}%`,
               height: 2,
               backgroundColor: withAlpha(theme.colors.ink, 0.13),
             }}
@@ -74,8 +78,8 @@ export const TimelineScene: React.FC<{
             style={{
               position: 'absolute',
               top: '50%',
-              left: 0,
-              width: `${lineProgress * 100}%`,
+              left: `${inset}%`,
+              width: `${(lineProgress * span).toFixed(3)}%`,
               height: 2,
               background: `linear-gradient(90deg, ${theme.colors.accentSoft}, ${theme.colors.accent})`,
             }}
@@ -85,7 +89,7 @@ export const TimelineScene: React.FC<{
               style={{
                 position: 'absolute',
                 top: '50%',
-                left: `${lineProgress * 100}%`,
+                left: `${(inset + lineProgress * span).toFixed(3)}%`,
                 width: 12,
                 height: 12,
                 marginLeft: -6,
@@ -98,9 +102,9 @@ export const TimelineScene: React.FC<{
           ) : null}
 
           {eras.map((era, index) => {
-            const appearAt = lineStart + position(index) * lineDuration - 6;
+            const appearAt = lineStart + fraction(index) * lineDuration - 6;
             const progress = interpolate(frame, [appearAt, appearAt + 16], [0, 1], clamp);
-            const left = `${position(index) * 100}%`;
+            const left = `${position(index)}%`;
             const shared = {
               position: 'absolute' as const,
               left,

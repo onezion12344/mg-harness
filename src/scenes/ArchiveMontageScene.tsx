@@ -87,8 +87,8 @@ export const ArchiveMontageScene: React.FC<{
                 objectFit: 'cover',
                 ...motionTransform(motion, progress),
                 filter: scene.sepia
-                  ? 'sepia(0.62) saturate(0.82) contrast(1.06) brightness(0.88)'
-                  : 'saturate(0.88) contrast(1.05) brightness(0.92)',
+                  ? 'sepia(0.45) saturate(0.92) contrast(1.03) brightness(1.08)'
+                  : 'saturate(0.92) contrast(1.03) brightness(1.02)',
               }}
             />
             {image.caption ? (
@@ -98,9 +98,9 @@ export const ArchiveMontageScene: React.FC<{
                   left: 0,
                   right: 0,
                   bottom: 0,
-                  height: '44%',
+                  height: '40%',
                   background:
-                    'linear-gradient(to top, rgba(6, 4, 3, 0.74), rgba(6, 4, 3, 0))',
+                    'linear-gradient(to top, rgba(6, 4, 3, 0.68), rgba(6, 4, 3, 0))',
                 }}
               />
             ) : null}
@@ -133,7 +133,7 @@ export const ArchiveMontageScene: React.FC<{
                       marginTop: 10,
                       fontFamily: fonts.sans,
                       fontSize: theme.type.small,
-                      color: withAlpha(theme.colors.paper, 0.55),
+                      color: withAlpha(theme.colors.paper, 0.72),
                       letterSpacing: '0.08em',
                     }}
                   >

@@ -38,6 +38,7 @@ export const CaptionsOverlay: React.FC<{
       style={{
         pointerEvents: 'none',
         display: 'flex',
+        flexDirection: 'row',
         justifyContent: 'center',
         alignItems: 'flex-end',
         paddingBottom: theme.safe.y + 40,
