@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="v" cx="50%" cy="48%" r="74%">
+      <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.55"/>
+    </radialGradient>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0 H0 V80" fill="none" stroke="#3a4034" stroke-width="1" opacity="0.38"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="#13110d"/>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+  <polyline points="260,318 390,408 520,368 650,508 780,458 910,596 1040,548 1170,666 1300,636 1430,716 1560,690 1680,742"
+    fill="none" stroke="#c9a227" stroke-width="4" stroke-linejoin="round" opacity="0.9"/>
+  <polyline points="260,378 400,466 540,436 680,556 820,516 960,636 1100,600 1240,700 1380,676 1520,742 1660,722"
+    fill="none" stroke="#8a7426" stroke-width="2" stroke-linejoin="round" opacity="0.45"/>
+  <text x="170" y="948" font-family="DejaVu Serif, Georgia, serif" font-size="300" letter-spacing="12" fill="#e8dcc3" opacity="0.94">1986</text>
+  <text x="176" y="236" font-family="DejaVu Sans, Helvetica, sans-serif" font-size="25" letter-spacing="13" fill="#c9a227">BACKPROPAGATION · THE SECOND WINTER ENDS</text>
+  <rect width="1920" height="1080" fill="url(#v)"/>
+</svg>

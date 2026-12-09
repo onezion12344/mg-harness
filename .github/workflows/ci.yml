@@ -1,0 +1,59 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  stills:
+    name: Typecheck + review stills
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install system dependencies (headless Chrome + ffmpeg)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
+            libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libx11-6 libxcb1 \
+            libxext6 libxi6 libxtst6 libglib2.0-0
+          sudo apt-get install -y --no-install-recommends libasound2t64 \
+            || sudo apt-get install -y --no-install-recommends libasound2
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Compile the demo script
+        run: npm run compile -- demos/ai-history/VIDEO-SCRIPT.md
+
+      - name: Compile the JSON authoring example (validates that path too)
+        run: npm run compile -- demos/ai-history/video.example.json build/json-check
+
+      - name: Ensure Chrome headless shell
+        run: npx remotion browser ensure
+
+      - name: Render one still per scene
+        run: npm run stills -- build/props.json build/stills
+
+      - name: Upload review stills + contact sheet
+        uses: actions/upload-artifact@v4
+        with:
+          name: stills
+          path: build/stills
+          if-no-files-found: error

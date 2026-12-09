@@ -1,0 +1,9 @@
+node_modules/
+build/
+out/
+.remotion/
+*.mp4
+*.webm
+*.wav
+*.m4a
+.DS_Store

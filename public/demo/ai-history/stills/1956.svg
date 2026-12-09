@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="v" cx="50%" cy="46%" r="72%">
+      <stop offset="60%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#1a140c" stop-opacity="0.34"/>
+    </radialGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#241d13" opacity="0.10"/>
+    </pattern>
+    <pattern id="lines" width="1920" height="6" patternUnits="userSpaceOnUse">
+      <rect width="1920" height="1" fill="#241d13" opacity="0.045"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="#e5d8bd"/>
+  <rect width="1920" height="1080" fill="url(#dots)"/>
+  <rect width="1920" height="1080" fill="url(#lines)"/>
+  <rect x="64" y="64" width="1792" height="952" fill="none" stroke="#241d13" stroke-opacity="0.28" stroke-width="2"/>
+  <g stroke="#241d13" stroke-opacity="0.4" stroke-width="2">
+    <path d="M64 108 h44 M88 84 v44"/>
+    <path d="M1856 108 h-44 M1832 84 v44"/>
+    <path d="M64 972 h44 M88 996 v-44"/>
+    <path d="M1856 972 h-44 M1832 996 v-44"/>
+  </g>
+  <text x="960" y="565" text-anchor="middle" font-family="DejaVu Serif, Georgia, serif" font-size="392" letter-spacing="26" fill="#241d13">1956</text>
+  <text x="960" y="686" text-anchor="middle" font-family="DejaVu Sans, Helvetica, sans-serif" font-size="25" letter-spacing="13" fill="#3a3226">DARTMOUTH · THE NAME OF A FIELD</text>
+  <rect width="1920" height="1080" fill="url(#v)"/>
+</svg>
